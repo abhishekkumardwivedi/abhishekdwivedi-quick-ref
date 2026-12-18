@@ -250,6 +250,83 @@ Typical Qualcomm-based Android platforms have a hardware-authenticated boot chai
 
 For SA8155/8255 multi-OS designs, establish which boot stages authenticate QNX host, hypervisor, Android guest and auxiliary firmware. Verify trust ownership across suppliers, update compatibility and recovery. Do not assume a smartphone boot sequence or QSEE API applies unchanged to automotive BSPs. Confirm implementation using authorized Qualcomm/OEM documentation, boot logs, partition manifest and security configuration.
 
+<!-- QUALCOMM-DEEP-DIVE-START -->
+### 12.1 Qualcomm Secure Boot Chain & ARM Exception Levels (SA6155 / SA8155 / SA8295)
+
+| Layer / Stage | Execution Level | Memory / Trust Anchor | Key Security Responsibility |
+|---|---|---|---|
+| **PBL** (Primary Boot Loader) | EL3 (Secure ROM) | OCIMEM SRAM / Mask ROM | Immutable RoT; reads **QFPROM / OTP eFuse** (Root CA **SHA-256/384 hash**, anti-rollback version, debug disable fuses), verifies **XBL** |
+| **XBL** (Extensible Boot Loader) | EL3 (Secure) | Early SRAM → trains LPDDR → DRAM | Initializes DDR/PMIC; verifies signed ELF chain (**Root CA → Attestation CA → SW_ID Leaf Cert** via SecTools 3-tier PKI) for **QTEE**, **QHEE**, and **TME** (SA8295) |
+| **QTEE / TrustZone** | **EL3** (Monitor) + **S-EL1** (TA OS) | Isolated Secure RAM (TZ carve-out) | Derives **HUK** (Hardware Unique Key), hosts **KeyMint**, **Widevine TA**, and **RPMB** access via **SMC** calls |
+| **QHEE** (Qualcomm Hypervisor) | **EL2** | Hypervisor-owned RAM | Owns **Stage-2 SMMU/IOMMU** page tables, static CPU/RAM partitioning, **vGIC**, and **VirtIO** isolation between QNX and Android |
+| **ABL** (Android Boot Loader) | **EL1** (Non-Secure) | DRAM | Launched by QHEE; performs **AVB (Android Verified Boot)** using `vbmeta` + RPMB anti-rollback index before booting Android kernel |
+| **QNX / Android Kernel** | **EL1** (Non-Secure) | Partitioned Guest DRAM | Enforces SELinux/POSIX, cgroups, and talks to QTEE only through controlled SMC/TEE drivers |
+| **Apps / Daemons / CDM** | **EL0** (Non-Secure) | Virtualized User Space | Least-privilege execution; no direct physical access to secure RAM, keys, or decrypted media buffers |
+
+> *Note:* ARMv8/v9 defines **EL0–EL3** (there is no EL4). On SA8295, **TME** (Trust Management Engine) acts as a dedicated hardware Root-of-Trust subsystem alongside the SoC secure boot chain.
+
+**Boot-time vs. Runtime Separation**
+* **SecTools / QFPROM eFuse** protects firmware authenticity at boot (Root of Trust).
+* **AUTOSAR SecOC** (on VIP/CAN) protects runtime vehicle messages—distinct from SoC signing tools.
+* **RPMB** (Replay Protected Memory Block) in eMMC/UFS stores anti-rollback counters and KeyMint/AVB state, accessible only via authenticated TrustZone/SMC requests.
+
+**Implementation qualifications (important for interviews):** The table is an illustrative platform model, not a verified boot manifest for these three SoCs. Exact PBL/XBL execution levels, certificate hierarchy (commonly root, attestation CA and attestation certificate, with SW_ID as signing metadata), hash algorithms, fuse fields, image authentication order and TME responsibilities depend on the BSP and signing profile. HUK is hardware-rooted; secure services may derive purpose-specific keys from it. ABL need not be launched by QHEE or execute at EL1. QNX Hypervisor and Qualcomm QHEE are not interchangeable names; establish the actual EL2 owner and whether QNX is host or guest. SELinux and cgroups are Linux/Android mechanisms; QNX uses its own process abilities, security policies and resource controls. RPMB is authenticated replay-protected storage, not intrinsically TrustZone-only; normal-world drivers may relay requests. AVB rollback indices and KeyMint state need not use RPMB on every implementation. SecTools is signing/provisioning tooling, not the runtime verifier.
+
+---
+
+### 12.2 SMMU / IOMMU, DMA & Secure RAM Isolation
+
+To maintain both **Security** and **ISO 26262 Freedom from Interference (FFI)** across QNX (Cluster/RVC) and Android (IVI):
+
+* **Carved-out Secure RAM:** Physical DRAM regions allocated to QTEE, DRM/SVP (Secure Video Path), and safety-critical display/camera pipelines are locked via hardware firewalls (XPU/DDR access control). Non-secure EL1/EL0 masters cannot map or read these pages.
+* **SMMU (System MMU / IOMMU) & Stream IDs:** Every DMA-capable master (GPU, VPU/Video Decoder, Camera/AIS, Display, USB, Ethernet) is assigned a unique **Stream ID**.
+* **Hypervisor-owned Stage-2 Translation:** QHEE configures Stage-2 SMMU tables and Device Tree mappings so a compromised guest OS or peripheral DMA engine can only access its explicitly assigned carve-out ring buffers—never another guest's memory or Secure RAM.
+* **Fault Isolation:** Unauthorized DMA triggers an SMMU context fault trapped by QHEE/QTEE without corrupting QNX telltales, chimes, or reverse-camera overlays.
+
+**Implementation qualifications:** Secure video, safety-related and ordinary guest carve-outs are distinct concepts; not every safety buffer is TrustZone-secure. Stream IDs identify DMA traffic contexts; masters may have multiple IDs, share IDs or bypass an SMMU depending on hardware. Device Tree describes hardware and reserved regions but does not enforce isolation. CPU stage-2 translation and SMMU stage-2 translation are separate mechanisms; ownership may reside with the hypervisor, trusted host or secure firmware. DMA buffers can be dynamically mapped, not just fixed ring buffers. Fault routing and containment are platform-specific; FFI requires evidence covering memory, timing, bandwidth, interrupts and recovery, not just SMMU configuration.
+
+| Implementation layer | Responsibility |
+|---|---|
+| Device Tree / platform manifest | Describe reserved-memory, IOMMU stream IDs and device ownership |
+| Host / hypervisor / secure firmware | Establish trusted mappings, access permissions and firewall policy |
+| Device driver | Allocate or import DMA buffers, map with DMA API, program device IOVA, unmap after completion |
+| SMMU / interconnect | Translate and enforce DMA access; report violations |
+| Verification | Exercise unauthorized DMA, stale mappings, guest restart and resource contention |
+
+---
+
+### 12.3 End-to-End Secure Multimedia Pipeline (Netflix / YouTube → Widevine L1 → HDCP)
+
+For protected 1080p/4K streaming, decrypted video frames **never touch normal Android RAM (EL0/EL1)**.
+
+```text
+[CDN (Encrypted CMAF/MP4 + CENC)]
+        │  TLS (HTTPS)
+        ▼
+[App / Media3 (EL0)] ──► [MediaCodec / Clear metadata]
+        │  License Request (OEMCrypto / Widevine CDM)
+        ▼
+[License Server] ──► Encrypted Content Keys (CEK)
+        │  SMC (Secure Monitor Call)
+        ▼
+[Widevine TA in QTEE / TrustZone (S-EL1 / EL3)]
+        │  Unwraps CEK in Secure RAM (bound to HUK / Device Cert)
+        ▼
+[Secure Hardware Video Decoder (VPU)]
+        │  Decrypts & decodes into SMMU-protected SVP Secure Buffers
+        ▼
+[Display Processing / DPU (QNX Screen / Composer)]
+        │  Direct secure plane scan-out (no CPU/GPU readback)
+        ▼
+[HDCP 2.2 / 2.3 Tx] ──► Encrypted HDMI / DP / GMSL / Display Panel
+```
+
+**Implementation qualifications:** This is a conceptual protected playback path. License traffic returns through the client/CDM; the server does not issue SMC calls. Encrypted media delivery and license acquisition are separate paths. Key unwrapping, device binding and decrypt/decode placement depend on OEMCrypto and hardware implementation. Widevine L1 requires protected processing of protected content; resolution entitlement depends on service certification and license policy, and ordinary YouTube playback does not necessarily use Widevine. Protected buffers may reside in DRAM inaccessible to normal-world CPU mappings; approved protected GPU composition may be supported. HDCP protects supported external digital links (e.g. HDMI/DP) when required by policy; internal panels and GMSL links do not automatically use HDCP. QNX Screen involvement depends on display ownership and the certified protected path.
+
+**Android integration:** MediaDrm/CDM handles license sessions; MediaCrypto and MediaCodec secure decoding connect encrypted samples to the protected pipeline. Protected gralloc allocations and HWC/Composer enforce supported display paths. Verify secure decoder selection, protected buffer handling, screenshot/readback restrictions, output protection policy and failure behavior on untrusted displays. Do not assume that Widevine L1 alone guarantees a particular resolution or display topology.
+
+<!-- QUALCOMM-DEEP-DIVE-END -->
+
 ## 13. Linux and Android Security
 
 | Layer | Mechanism |
