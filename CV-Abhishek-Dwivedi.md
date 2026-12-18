@@ -1,252 +1,166 @@
-# ABHISHEK DWIVEDI
+<!--
+PDF export: this CV uses standard Markdown plus a compact A4 print style.
+For best results use a Markdown-to-HTML/PDF exporter that honors inline CSS;
+print at 100% on A4 with the header/footer option disabled.
+If using Pandoc: pandoc "CV-Abhishek-Dwivedi.md" -s -M pagetitle="CV - Abhishek Kumar Dwivedi" -o cv.html
+Open cv.html in a browser and print to PDF. Fonts are used when installed.
+-->
 
-**Product Architect \| Principal Engineer \| Embedded & Automotive
-Platform Engineering**
+<style>
+@page { size: A4; margin: 6.5mm; }
+body {
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.19;
+  color: #000;
+}
+.cv-header { text-align: center; margin: 3mm 0 5pt; padding-bottom: 5pt; border-bottom: 1pt solid #888; }
+.cv-header h1 {
+  font-family: Merriweather, Georgia, serif;
+  font-size: 14pt;
+  font-weight: 700;
+  margin: 0 0 2pt;
+  line-height: 1.2;
+  border: none;
+}
+.cv-header p { margin: 0; }
+.cv-tagline { font-family: Merriweather, Georgia, serif; font-size: 7pt; line-height: 1.35; }
+.cv-profile, .cv-contact { font-family: "EB Garamond", Garamond, Georgia, serif; font-size: 8pt; line-height: 1.22; }
+.cv-contact a { color: #1155cc; text-decoration: underline; }
+h2 {
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 9.5pt;
+  font-weight: 700;
+  color: #4a86e8;
+  border: none;
+  margin: 17pt 0 7pt;
+  line-height: 1.15;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+h3 {
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 9.5pt;
+  font-weight: 700;
+  color: #000;
+  margin: 12pt 0 2pt;
+  line-height: 1.19;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+p { margin: 0 0 9pt; }
+h3 + p { margin: 0 0 2pt; }
+ul { list-style-type: disc; padding-left: 27pt; margin: 2pt 0 9pt 9pt; }
+li { margin: 0; padding-left: 0; break-inside: avoid; page-break-inside: avoid; }
+li p { margin: 0; }
+strong { font-weight: 700; }
+@media print {
+  html, body { margin: 0 !important; padding: 0 !important; max-width: none !important; width: auto !important; background: #fff; }
+  body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  h2, h3 { break-after: avoid; }
+}
+</style>
 
-Bengaluru, India · \[Phone\] · \[Email\] · \[LinkedIn\] · \[GitHub /
-Portfolio\]
+<div class="cv-header" style="text-align:center">
+<h1>ABHISHEK KUMAR DWIVEDI</h1>
+<p class="cv-tagline"><strong>Principal Architect - Automotive Digital Cockpit | End-to-End System Engineering, Embedded Platforms &amp; Product Strategy</strong></p>
+<p class="cv-profile">20 Years • C/C++ • Embedded Linux &amp; Yocto • Android/AAOS • Qualcomm SoC &amp; BSP • Camera &amp; Edge AI • ASIL &amp; ISO 21434 • BOM Optimization</p>
+<p class="cv-contact">Bangalore, India | +91-9886172376 | <a href="mailto:abhishekkumardwivedi@gmail.com">abhishekkumardwivedi@gmail.com</a> | <a href="https://in.linkedin.com/in/abhishekkumardwivedi">https://in.linkedin.com/in/abhishekkumardwivedi</a></p>
+</div>
 
-------------------------------------------------------------------------
 
-## PROFESSIONAL SUMMARY
 
-Technology leader and hands-on systems architect with **20+ years of
-experience** spanning embedded systems, automotive electronics, digital
-cockpit platforms, and complex hardware--software products. Experienced
-in taking products from requirements and feasibility through system
-architecture, software design, integration, validation, and delivery.
+Principal Architect with 20 years of experience leading end to end system and software architecture for digital cockpit and embedded compute platforms. At Aptiv, I drive SYS and SWE layer architecture across Automotive SPICE programs owning Hardware Software Interfaces, Qualcomm SoC partitioning (CPU/GPU/DSP/NPU), BSP/AAOS integration, and ASIL functional safety and cybersecurity compliance across the V-cycle. I lead complex product domains including resource constrained camera pipelines, system security, and memory/compute optimization while driving architectural trade off analyses and product cost optimization through engineering and BoM recommendations.
 
-Currently leading digital cockpit product architecture and end-to-end
-camera-system development for automotive programmes. Brings depth across
-embedded Linux, Android/Android Automotive, low-level software,
-processor platforms, camera and display pipelines, vehicle interfaces,
-and system integration. Works across software, hardware, electrical,
-HMI, supplier, and customer teams to turn complex product requirements
-into robust, safe, and commercially viable solutions.
-
-Combines architectural ownership with practical engineering depth:
-debugging from bootloader and kernel layers through Android framework
-and native services; understanding processor and memory behaviour; and
-aligning platform design with functional-safety, cybersecurity, quality,
-and product constraints.
-
-## CORE EXPERTISE
-
--   **System & Product Architecture:** End-to-end product architecture,
-    requirements decomposition, technical feasibility, interface
-    definition, trade-off analysis, lifecycle ownership, architecture
-    reviews.
--   **Embedded & Platform Engineering:** Embedded Linux, Android /
-    Android Automotive OS, QNX exposure, bootloaders, UEFI, kernel
-    configuration and drivers, native services, middleware and
-    framework.
--   **Automotive Systems:** Digital cockpit, multi-OS architectures,
-    vehicle signals, VHAL, diagnostics, camera orchestration, HMI
-    integration, OTA and connected-vehicle interfaces.
--   **Camera, Display & Multimedia:** Multi-camera systems, camera
-    pipelines, image processing integration, dewarping, guidelines and
-    overlays, display integration, multimedia BSP.
--   **Hardware--Software Integration:** Qualcomm Snapdragon platforms,
-    board support packages, processor interfaces, memory handling,
-    CPU/GPU/DSP/NPU workload coordination, HW/SW interface definition
-    and debugging.
--   **Safety, Security & Quality:** Functional-safety concepts,
-    safety-oriented architecture, cybersecurity, system health
-    monitoring, ASPICE SYS/SWE processes, root-cause analysis and risk
-    management.
--   **Technical Leadership:** Cross-functional technical direction, team
-    mentoring, supplier and customer collaboration, architecture
-    governance, delivery ownership and problem solving.
-
-## PROFESSIONAL EXPERIENCE
-
-### APTIV INDIA --- Bengaluru, India
-
-**Product Architect / Product Lead -- Digital Cockpit** · *\[Dates\]*
-
--   Own digital cockpit product architecture and technical direction
-    across system, software, hardware and vehicle-level interfaces.
--   Lead the camera-system architecture and software development
-    lifecycle, translating customer and vehicle-level requirements into
-    technical design, component boundaries, interfaces and delivery
-    plans.
--   Drive architecture and implementation of a multi-camera pipeline,
-    including camera orchestration, dewarping, static and dynamic
-    guidelines, overlays and display integration.
--   Define software behaviour around vehicle signals such as reverse
-    gear, steering angle, vehicle speed and turn indicators, including
-    signal acquisition, startup recovery, subscription and decision
-    ownership across native services and HMI.
--   Work across Android Automotive, embedded Linux and platform
-    services, with an emphasis on portable native C++ components and
-    clear separation from Android-specific dependencies.
--   Coordinate with Qualcomm/platform suppliers and internal BSP,
-    Android framework, HMI, system architecture, hardware and electrical
-    teams to resolve integration issues and establish robust interfaces.
--   Contribute to HW/SW interface definition and electrical /
-    functional-safety-related discussions, including camera and display
-    paths on safety-relevant devices.
--   Apply ASPICE SYS/SWE thinking to requirements, architecture,
-    software design, traceability, verification and product quality.
--   Lead technical problem solving across performance, integration,
-    diagnostics, reliability and delivery risks; mentor engineers and
-    support team execution.
--   Explore the integration and deployment of on-device machine-learning
-    capabilities within vehicle platforms, considering heterogeneous
-    compute resources and real-time constraints.
-
-### TECHNICOLOR / VANTIVA
-
-**Android TV Framework & Multimedia BSP -- Technical Lead / Partner
-Interface** · *\[Dates\]*
-
--   Worked on Android TV framework and multimedia Board Support Package
-    delivery for multiple products.
--   Served as technical lead and partner-facing engineering interface,
-    coordinating technical discussions, issue resolution and delivery
-    across teams.
--   Supported fast-paced product delivery and partner proof-of-concept
-    activities, including collaboration involving Netflix as a product
-    partner.
--   Worked across framework, multimedia and platform integration
-    concerns to bring software components together for product
-    requirements.
-
-### KYOCERA
-
-**Embedded Software Engineer -- ARM Platforms** · *\[Dates\]*
-
--   Developed and debugged software for ARM-based embedded platforms,
-    working close to hardware.
--   Used C and ARM assembly-level understanding to investigate low-level
-    behaviour and resolve platform issues.
--   Applied processor architecture knowledge and hands-on debugging to
-    diagnose problems across embedded software and hardware interfaces.
-
-### INTEL
-
-**Embedded / IoT Software Engineer -- Quark and Atom Platforms** ·
-*2016--2017*
-
--   Worked on embedded IoT platforms based on Intel Quark and Atom
-    processors.
--   Contributed to early platform software, including UEFI and
-    iROM-related areas.
--   Worked across boot and platform-initialisation concerns in
-    resource-constrained embedded environments.
-
-### L inaro / GOOGLE PROJECT ARA
-
-**Platform Engineering Contributor** · *2015*
-
--   Contributed to a fast-moving platform effort associated with Google
-    Project Ara, supporting the transition from concept toward a working
-    MVP.
--   Worked in the Linaro ecosystem and collaborated across platform
-    software and hardware-facing interfaces.
-
-### QUALCOMM
-
-**Embedded Software Engineer -- Connectivity & Platform Software** ·
-*2006--2013*
-
--   Worked on low-level platform software across PCI, I²C, SPI and USB
-    interfaces.
--   Contributed to U-Boot, Linux kernel configuration and device-driver
-    development.
--   Debugged ARM-based platforms using tools such as Trace32, including
-    analysis of RAM dumps and low-level processor behaviour.
--   Built a strong foundation in processor architecture, embedded
-    bring-up, hardware/software interfaces and systematic debugging.
-
-### ENTREPRENEURIAL / START-UP EXPERIENCE
-
-**Founder / Technical Lead -- IoT and Automation** · *2017--2020*
-
--   Built and delivered an IoT-focused technology offering, spanning
-    product concept, system design, PCB development, CAD, vendor
-    coordination and technical execution.
--   Worked across embedded devices, connectivity, applications and
-    system integration.
--   Explored and developed a vehicle-parking automation concept
-    combining computer vision, IoT controls and application-level
-    workflows.
--   Contributed to customer engagement, consulting and product/business
-    development alongside engineering delivery.
-
-### EARLY CAREER
-
-**Electronics / Embedded Engineering** · *2005--2006*
-
--   Began career in PCB and circuit-level work, developing practical
-    understanding of electronics and hardware design fundamentals.
-
-## SELECTED ARCHITECTURE & ENGINEERING THEMES
-
-**Automotive digital cockpit and multi-OS platforms** - Architecture
-spanning Android Automotive / Android, embedded Linux and QNX-based
-platform environments. - Integration across HMI, vehicle services,
-diagnostics, connectivity and external device ecosystems. -
-Understanding of Android framework, native services, VHAL and
-platform/BSP boundaries.
-
-**Camera and display systems** - End-to-end ownership of multi-camera
-architecture and software development. - Camera lifecycle and
-signal-driven orchestration, image-processing stages, overlays and
-display integration. - Design considerations for startup behaviour,
-latency, frame flow, system health and safety-related constraints.
-
-**Processor and heterogeneous compute platforms** - Qualcomm Snapdragon
-platform integration and collaboration with chipset/BSP teams. -
-Understanding of CPU, GPU, DSP and NPU roles, memory movement and
-cross-core workload considerations. - Experience spanning low-level
-bring-up and drivers through middleware, framework and product-level
-architecture.
-
-**Safety, cybersecurity and product quality** - Functional-safety and
-cybersecurity considerations integrated into system and product
-architecture. - Safety-oriented interface definition, diagnostics and
-system-health awareness. - ASPICE-aligned requirements, system/software
-architecture and engineering delivery practices.
+Backed by prior engineering leadership at Harman, Linaro/Google, Samsung, and Kyocera alongside an MSc in Strategic Entrepreneurship and Innovation (King’s College London) and a bootstrapped hardware venture spanning PCB design, CAD modelling, and supplier engagement I align technical decisions across hardware, software, safety, and commercial viability to deliver production-ready automotive and edge AI systems. I also contribute to internal R&D on next-generation product scaling, advancing AI pipelines across perception, planning, and compute layers, including world-model architectures.
 
 ## EDUCATION
 
-**MSc, Strategic Entrepreneurship & Innovation**\
-King's College London · 2022
+### MSc, Strategic Entrepreneurship & Innovation | King’s College London, UK | 2021 – 2022
 
-**Agile Leadership Programme**\
-Stanford Graduate School of Business · December 2023
+*Technology Innovation | Venture & Product Strategy | Corporate Entrepreneurship*
 
-## TECHNICAL SKILLS
+- **E-Mobility Product & Scaleup Strategy**: Developed and pitched an end to end e-mobility venture concept covering product strategy, supplier ecosystem design, stakeholder alignment, and a phased scaleup roadmap toward autonomous mobility.
+- **Commercial & Organizational Strategy**: Focused on technology commercialization, corporate entrepreneurship, and organizational strategy culminating in a master’s thesis examining organizational strategy and execution dynamics.
 
-**Languages:** C, C++\
-**Operating Systems & Platforms:** Embedded Linux, Android, Android
-Automotive OS, QNX, UEFI\
-**Embedded / Low-Level:** U-Boot, Linux kernel, device drivers, iROM,
-ARM architecture and assembly, PCI, I²C, SPI, USB\
-**Automotive:** Digital cockpit, vehicle signals, VHAL, camera systems,
-diagnostics, OTA, multi-OS integration\
-**Multimedia & Compute:** Camera/display pipelines, multimedia BSP,
-Qualcomm Snapdragon, CPU/GPU/DSP/NPU concepts, memory and performance
-analysis\
-**Engineering:** System architecture, software architecture, interface
-design, debugging, Trace32, ASPICE SYS/SWE, functional-safety concepts,
-cybersecurity, root-cause analysis
+### BE, Telecommunications | KLE College of Engineering & Technology, Belgaum, India | 2001 – 2005
 
-------------------------------------------------------------------------
+## PROFESSIONAL EXPERIENCE
 
-## PROFILE POSITIONING
+### APTIV, India | Principal Architect | Jan 2025 - Present
 
-Interested in senior technical leadership opportunities focused on
-**complex embedded systems, automotive and mobility platforms,
-intelligent devices, and next-generation compute-enabled products**.
-Particularly motivated by roles that combine deep engineering,
-architecture ownership, cross-functional leadership and end-to-end
-product accountability.
+*Automotive Digital Cockpit | Camera pipeline | Vehicle Systems and functional safety*
 
-------------------------------------------------------------------------
+- **System & Subsystem Architecture:** Lead end-to-end architecture for automotive digital cockpits spanning vehicle interfaces, multi-camera systems, compute platforms, connectivity, UDS diagnostics, functional safety, cybersecurity, and intelligent in-cabin features.
+- **Requirements & Vehicle Integration:** Translate vehicle-level product features into system concepts, subsystem architectures, Hardware-Software Interfaces (HSI), and ECU/vehicle-signal specifications across hardware and software teams.
+- **Compute & Virtualization:** Direct technical architecture and performance/memory optimization across Qualcomm SoCs, BSP, Android Automotive OS (AAOS), hypervisor virtualization, and inter-processor/multi-OS RPC communication.
+- **Safety-Critical Camera Pipelines:** Architect resource-constrained camera pipelines from functional concept through ASIL-oriented HW/SW safety constraints, analyzing hardware interconnections and supporting electronics dependencies.
+- **Commercial & BOM Optimization:** Drive cross-domain trade-off analyses and product cost optimization through architectural alternatives, resource partitioning, and Bill of Materials (BOM) recommendations.
+- **In-Cabin AI & Next-Gen R&D:** Define service and signal interfaces for AI-based in-cabin assistants, while contributing to internal R&D on next-generation perception, planning, and world-model compute pipelines.
+- **Cross-Functional Governance:** Lead architecture reviews, technical gap assessments, and complex root-cause resolution across internal software/hardware teams and external silicon/tier-2 suppliers.
 
-*CV working draft. Replace bracketed contact details and date
-placeholders with verified information before external circulation.
-Review employer/date attribution and role titles for exact contractual
-accuracy.*
+### HARMAN, India | Principal Engineer II | Dec 2022 - Jan 2025
+
+*Automotive Digital Cockpit | Platform & Cybersecurity*
+
+- **End-to-End Platform & Security Leadership:** Led system level engineering and cybersecurity architecture through planning to post production iterating systems, across multi OS automotive digital cockpit platforms running Android/AOSP, Yocto Linux, and QNX.
+- **Product Lifecycle & Manufacturing Security:** Defined full lifecycle security architecture spanning secure boot, SWDL/OTA, UDS diagnostics, manufacturing flashing and diag, media interfaces, and in vehicle networking.
+- **Heterogeneous Compute & Isolation:** Architected cross processor security boundaries spanning Linux kernels, Trusted Execution Environments (TEE), SELinux, hypervisor virtualization, and low-level hardware interfaces.
+- **Regulatory & Standards Compliance:** Engineered system and software architectures compliant with ISO 21434 and UN R155 automotive cybersecurity frameworks, translating threat analysis (TARA) into verifiable technical controls.
+- **Hardware-Software Interface Governance:** Drove integration and boundary resolution across diagnostics, wireless connectivity (Wi-Fi/Bluetooth), and peripheral buses (I2C, SPI) in close alignment with hardware and platform teams.
+- **Cross-Domain Issue Resolution:** Partnered with hardware, diagnostics, connectivity, and Tier-1/OEM engineering teams to diagnose and resolve complex cross-domain system bottlenecks.
+
+### AMD — Automotive BSP & Virtualisation
+
+- Android and Linux BSP development for virtualised automotive environments using **QEMU, Xen and VirtIO**.
+- Worked across Android I/O, BIOS/GRUB, hypervisor, inter-processor communication and system performance.
+
+### TECHNICOLOR, India | Principal Engineer | Jul 2020 – Jul 2021
+
+*Android TV / Embedded Product Platform*
+
+- **Multi-Product Platform & Partner Leadership:** Served as Technical Lead for Android TV platforms across multiple commercial product lines, primary technical Single Point of Contact (SPOC) for silicon and ecosystem partners including Broadcom and Netflix.
+- **Productization & Backlog Strategy:** Shaped productization strategy, technical roadmap alignment, and backlog prioritization across engineering teams and external partners to accelerate commercial readiness.
+- **Cross-Layer System & Hardware Resolution:** Directed root-cause resolution across full-stack platform boundaries spanning Android framework, HAL, multimedia/codec pipelines, DRM/content security, display subsystems, and power management.
+- **Full-Stack Engineering Leadership:** Provided hands-on architectural and code leadership across C++, Java, and core Android platform components to unblock critical release milestones.
+
+### Independent Consultant & Founder | Product Engineering & Embedded Systems | Jul 2016 – Jul 2020
+
+*Connected Devices | Edge AI & Computer Vision | Hardware-Software Productization*
+
+- **End-to-End Product Development (Bootstrapped Venture):** Founded and built connected IoT and computer-vision edge-AI hardware prototypes—owning full-stack system architecture across PCB design, mechanical CAD modelling, embedded firmware, and Linux/Android software.
+- **Supplier Engagement & BOM Management:** Led component selection, Bill of Materials (BOM) optimization, and direct engagement with hardware/manufacturing suppliers to balance unit cost, power budgets, and producibility.
+- **Automotive & Embedded Consulting:** Delivered specialized architecture and platform engineering across automotive infotainment, Embedded Linux, Android framework/BSP, and connected-device programs for enterprise clients.
+- **Customer Scoping & Commercial Execution:** Managed client technical discovery, solution estimation, architectural trade-offs, and milestone delivery from initial concept through working hardware/software prototypes.
+
+### Robert Bosch | Embedded Android Platform
+
+*Qualcomm BSP Bring-Up | Hardware-Software Debugging | Edge AI & Audio*
+
+- **Qualcomm BSP & Peripheral Bring-Up:** Executed end-to-end Android/Linux Board Support Package (BSP) and hardware bring-up across bootloaders, Linux kernels, device trees, displays, cameras, and sensor subsystems.
+- **Board-Level Hardware-Software Debugging:** Diagnosed and resolved low-level hardware-software integration issues using electrical schematics, I2C bus protocol analysis, and lab instrumentation probes.
+- **On-Device Edge AI & Audio Processing:** Implemented embedded AI pipelines including YOLO based computer vision, Recurrent Neural Network (RNN) wake-word detection, and directional vocal focus (beamforming).
+- **Android Framework & Device Control:** Architected Android framework services and HAL/system interfaces to enable reliable hardware device-control functionality.
+
+### LINARO, UK and Google, US| Consultant Engineer – Android Platform | Jan 2015 – Jun 2016
+
+*Google Project Ara | Modular Hardware-Software Architecture | Android OS & BSP*
+
+- **Modular Platform Architecture (Concept to Implementation):** Engineered core platform architecture for Google’s flagship modular smartphone initiative (Project Ara), bridging Linaro BSP, Android OS, and cloud services from initial concept through production-grade implementation.
+- **Full-Stack Android & Hardware Interface Engineering:** Designed and implemented system services, JNI bindings, AIDL/HAL layers, Binder IPC, and native daemons to enable dynamic detection and lifecycle management of hot-swappable hardware modules.
+- **Cross-Domain & On-Site Google Mountain View Collaboration:** Worked directly across Android framework, Linux kernel, MCU firmware, hardware, and cloud engineering teams—including multiple on-site engineering sprints at Google’s Mountain View headquarters—to align cross-boundary interfaces and resolve system-level integration bottlenecks.
+
+## EARLIER EXPERIENCE
+
+- **Hughes Systique — Principal Engineer | 2013 – 2015 :** Android RIL • Telephony • Audio • Xen Hypervisor • C/C++
+- **Collabera — Lead Engineer | 2011 – 2013 :** Android for Automotive • BSP • Kernel • Connectivity• Board Bring-up
+- **Samsung — Senior Software Engineer | 2008 – 2011 :** ARM / Qualcomm Firmware • Trace32 • RAM Dump Debugging
+- **Kyocera — Software Engineer | 2006 – 2008 :** Qualcomm / ARM Firmware • C • Low-Level Platform Debugging
+- **Multilink - Trainee Engineer | 2006 :** two-wheeler ECU**,** electronic circuit through and PCB design and development.
+
+## TECHNICAL SKILLS & DOMAIN APPENDIX
+
+- **Embedded & Platform Engineering:** Yocto, Linux Kernel, Device Drivers, Bootloaders, HAL, HW/SW Integration
+- **Automotive & Software-Defined Vehicles:** EE Architecture,ECU interface, Vehicle Networks, video pipeline, Diagnostics, OTA/SWDL
+- **Edge AI & Accelerated Computing:** Computer Vision, Perception, Sensor Fusion, Camera Pipelines, On-Device Inference
+- **Hardware, Safety & Security:** Electronics Design Review, CSI-2, SerDes, I²C/SPI/UART/USB, Functional Safety, SOTIF, ISO 21434.
