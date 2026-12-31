@@ -4,6 +4,8 @@
 
 **Follow one frame from camera capture to display.** The ISP writes pixels, the DPU reads them, and a CPU may inspect them. Each needs a valid mapping and a defined time to access the buffer.
 
+[Camera DMA from boot to display](camera-dma-boot-to-display.md) follows two buffers through driver setup, capture interrupts, concurrent reads and display release.
+
 > Representative Arm64 Linux architecture. The routes, addresses and grouping of translation units below are illustrative. Confirm actual stream IDs, coherency, clocks and power dependencies against the target BSP and SoC documentation.
 
 ## Physical and Virtual Address Spaces
