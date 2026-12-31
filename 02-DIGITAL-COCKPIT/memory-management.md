@@ -160,6 +160,8 @@ For an imported DMA-BUF, use `dma_buf_attach()` and `dma_buf_map_attachment()`. 
 
 ## Cache Coherency and Synchronization
 
+[Cache coherency from CPU stores to camera DMA](cache-coherent-interconnect.md) traces how CPU1 can read 120 while DDR still holds 100, then applies the same reasoning to ISP buffer reuse.
+
 ```mermaid
 flowchart TB
  A["CPU dirty cache line"] <-->|Snoop and response| H["Coherent home node and directory"]
