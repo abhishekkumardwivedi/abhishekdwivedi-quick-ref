@@ -69,6 +69,7 @@ Conceptual product decomposition and cross-cutting engineering concerns (not a s
 <p align="center">
   <a href="debugging.md"><img src="../.github/quick-ref/02-digital-cockpit/debugging-52.svg" alt="Debugging" width="158" height="75"></a>
 </p>
+<p align="center"><sub><a href="watchdog-health-monitoring.md">Watchdog and Health Monitoring</a></sub></p>
 </td></tr></table>
 
 Select a block to open its document or a smaller link to jump directly to a section.
