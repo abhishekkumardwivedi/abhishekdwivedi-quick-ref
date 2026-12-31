@@ -63,6 +63,7 @@ Conceptual product decomposition and cross-cutting engineering concerns (not a s
 <p align="center">
   <a href="memory-management.md"><img src="../.github/quick-ref/02-digital-cockpit/memory-management-50.svg" alt="Memory Management, DMA, IOMMU and Cache Coherency" width="158" height="75"></a>
 </p>
+<p align="center"><sub><a href="camera-dma-boot-to-display.md">Camera DMA from boot to display</a></sub></p>
 <p align="center">
   <a href="power-management.md"><img src="../.github/quick-ref/02-digital-cockpit/power-management-51.svg" alt="Power Management" width="158" height="75"></a>
 </p>
